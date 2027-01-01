@@ -7,8 +7,7 @@
   "approved": "yes, go ahead",
   "module": "forge-1.21.1",
   "core": false,
-  "tested_commit": "a839933a631731b58aa8439f30c03e0b263f8e43",
-  "smoked_commit": "a839933a631731b58aa8439f30c03e0b263f8e43",
+  "tested_commit": "f3d76393702235eb272c6d0602e8ac49b1e72b4a",
   "played": {
     "date": "2026-12-31",
     "quote": "it works great!"
