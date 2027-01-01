@@ -30,4 +30,4 @@ Spend: none
 - [x] ModJS and KubeJS: not applicable, nothing to expose (w:1)
 - [x] First release 2027.1.1 built and uploaded to CurseForge (w:1)
 - [ ] First release approved and live on CurseForge (w:1)
-- [ ] Discord category and release cards (w:1)
+- [~] Discord category and release cards; CurseForge Discord link still to add (w:1)
