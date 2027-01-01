@@ -112,7 +112,8 @@ public final class PhysicsConfig {
             List<Choice> choices = new ArrayList<>();
             for (Object value : registry) {
                 Item item = value instanceof Block block ? block.asItem() : (Item) value;
-                if (item != Items.AIR) {
+                // A wall torch or wall sign shares its item with the standing one, and would show as a twin icon.
+                if (item != Items.AIR && (!(value instanceof Block block) || Block.byItem(item) == block)) {
                     ResourceLocation id = value instanceof Block block ? BuiltInRegistries.BLOCK.getKey(block) : BuiltInRegistries.ITEM.getKey(item);
                     choices.add(new Choice(id.toString(), new ItemStack(item)));
                 }
@@ -122,6 +123,24 @@ public final class PhysicsConfig {
 
         List<? extends String> entries() {
             return value.get();
+        }
+
+        /** Whether the list has this id or tag, however it was written in the file ("snow" is "minecraft:snow"). */
+        boolean contains(String entry) {
+            return entries().stream().anyMatch(other -> canonical(other).equals(entry));
+        }
+
+        /** Adds the entry, or removes it if the list already has it. */
+        void toggle(String entry) {
+            List<String> entries = new ArrayList<>(entries());
+            if (!entries.removeIf(other -> canonical(other).equals(entry))) {
+                entries.add(entry);
+            }
+            set(entries);
+        }
+
+        private static String canonical(String entry) {
+            return entry.startsWith("#") ? "#" + ResourceLocation.parse(entry.substring(1)) : ResourceLocation.parse(entry).toString();
         }
 
         boolean exists(ResourceLocation id) {

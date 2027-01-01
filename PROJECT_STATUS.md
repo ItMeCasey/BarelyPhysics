@@ -9,6 +9,7 @@ Spend: none
 
 ## First iteration
 - [x] Feature code (w:5)
+- [x] In-game config screen with item picker and reset (w:2)
 - [x] Unit tests and headless self test pass locally (w:2)
 - [x] Casey has played it and approved it (w:1)
 

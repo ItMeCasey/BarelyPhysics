@@ -79,11 +79,7 @@ final class PickerScreen extends Screen {
         if (choice == null) {
             return super.mouseClicked(mouseX, mouseY, button);
         }
-        List<String> entries = new ArrayList<>(setting.entries());
-        if (!entries.remove(choice.id())) {
-            entries.add(choice.id());
-        }
-        setting.set(entries);
+        setting.toggle(choice.id());
         return true;
     }
 
@@ -97,13 +93,12 @@ final class PickerScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(font, title, width / 2, 14, 0xFFFFFF);
-        List<? extends String> entries = setting.entries();
         PhysicsConfig.Choice hovered = at(mouseX, mouseY);
         for (int i = scroll * columns, cell = 0; i < shown.size() && cell < rows * columns; i++, cell++) {
             PhysicsConfig.Choice choice = shown.get(i);
             int x = left + cell % columns * CELL;
             int y = TOP + cell / columns * CELL;
-            if (entries.contains(choice.id())) {
+            if (setting.contains(choice.id())) {
                 graphics.fill(x, y, x + CELL, y + CELL, 0xFF3C8C3C);
             } else if (choice == hovered) {
                 graphics.fill(x, y, x + CELL, y + CELL, 0x60FFFFFF);

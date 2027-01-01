@@ -59,7 +59,7 @@ final class ListScreen extends Screen {
 
     private void update() {
         String entry = typed();
-        add.active = entry != null && !setting.entries().contains(entry);
+        add.active = entry != null && !setting.contains(entry);
         input.setTextColor(entry == null && !input.getValue().isBlank() ? 0xFF5555 : 0xE0E0E0);
         remove.active = list.getSelected() != null;
     }
