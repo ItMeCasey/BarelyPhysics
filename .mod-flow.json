@@ -7,11 +7,10 @@
   "approved": "yes, go ahead",
   "module": "forge-1.21.1",
   "core": false,
-  "tested_commit": "f3d76393702235eb272c6d0602e8ac49b1e72b4a",
+  "tested_commit": "e90be7d20deda02fd3e3bf22ccfbc4d4d69dbb90",
   "played": {
     "date": "2026-12-31",
     "quote": "it works great!"
   },
-  "smoked_commit": "f3d76393702235eb272c6d0602e8ac49b1e72b4a",
   "no_diorama": "no models; the effect only shows in game, so the gallery is in-game captures"
 }
