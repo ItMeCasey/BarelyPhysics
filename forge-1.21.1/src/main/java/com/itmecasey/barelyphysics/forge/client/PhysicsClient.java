@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -33,7 +33,7 @@ public final class PhysicsClient {
 
     public static void init(FMLJavaModLoadingContext context) {
         context.registerConfig(ModConfig.Type.CLIENT, PhysicsConfig.SPEC);
-        MinecraftForge.EVENT_BUS.addListener((RenderGuiEvent.Post event) -> lastFrameTime = System.nanoTime());
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.RenderTickEvent.Post event) -> lastFrameTime = System.nanoTime());
     }
 
     /** Draws the item lying or tumbling. Returns false to leave it to vanilla. */
