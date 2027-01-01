@@ -34,7 +34,6 @@ final class ListScreen extends Screen {
         list = addRenderableWidget(new Entries(minecraft, width, height - 104, 40));
         input = addRenderableWidget(new EditBox(font, x, height - 56, 246, 20, Component.translatable("barelyphysics.config.entry")));
         input.setMaxLength(256);
-        input.setHint(Component.translatable("barelyphysics.config.entry"));
         add = addRenderableWidget(Button.builder(Component.translatable("barelyphysics.config.add"), button -> add()).bounds(x + 250, height - 56, 50, 20).build());
         remove = addRenderableWidget(Button.builder(Component.translatable("barelyphysics.config.remove"), button -> remove())
                 .bounds(x, height - 30, 148, 20).build());
@@ -110,6 +109,15 @@ final class ListScreen extends Screen {
             super(minecraft, width, height, top, 14);
         }
 
+        // Both mouse and keyboard selection come through here.
+        @Override
+        public void setSelected(Row row) {
+            super.setSelected(row);
+            if (remove != null) {
+                update();
+            }
+        }
+
         void fill() {
             setSelected(null);
             clearEntries();
@@ -133,7 +141,6 @@ final class ListScreen extends Screen {
             @Override
             public boolean mouseClicked(double mouseX, double mouseY, int button) {
                 Entries.this.setSelected(this);
-                update();
                 return true;
             }
 
