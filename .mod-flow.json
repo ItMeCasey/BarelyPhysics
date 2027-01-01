@@ -1,5 +1,5 @@
 {
-  "stage": "curseforge",
+  "stage": "ci",
   "id": "barelyphysics",
   "name": "Barely Physics",
   "repo": "ItMeCasey/BarelyPhysics",
