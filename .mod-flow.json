@@ -7,6 +7,5 @@
   "approved": "yes, go ahead",
   "module": "forge-1.21.1",
   "core": false,
-  "tested_commit": "25141157b6b7753e821e604f506eaa8e3deeec2b",
-  "smoked_commit": "25141157b6b7753e821e604f506eaa8e3deeec2b"
+  "tested_commit": "a839933a631731b58aa8439f30c03e0b263f8e43"
 }
