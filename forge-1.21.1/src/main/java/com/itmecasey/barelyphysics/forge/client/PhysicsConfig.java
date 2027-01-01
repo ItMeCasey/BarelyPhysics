@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +21,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 /** Client settings. List entries are ids ("minecraft:snow") or tags ("#minecraft:wool"). */
 public final class PhysicsConfig {
     static final ForgeConfigSpec SPEC;
+    static final double MAX_ROTATE_SPEED = 10.0;
     private static final ForgeConfigSpec.DoubleValue ROTATE_SPEED;
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOCK_OFFSET;
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOCK_BELOW_OFFSET;
@@ -27,7 +29,7 @@ public final class PhysicsConfig {
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
-        ROTATE_SPEED = builder.comment("How fast falling items tumble.").defineInRange("rotateSpeed", 1.0, 0.0, 10.0);
+        ROTATE_SPEED = builder.comment("How fast falling items tumble.").defineInRange("rotateSpeed", 1.0, 0.0, MAX_ROTATE_SPEED);
         BLOCK_OFFSET = list(builder, "Blocks an item lies in, where it is drawn higher.", "blockRequireOffset",
                 List.of("minecraft:snow", "minecraft:soul_sand", "minecraft:mud"));
         BLOCK_BELOW_OFFSET = list(builder, "Blocks an item lies on, where it is drawn higher.", "blockBelowRequireOffset", List.of());
@@ -65,12 +67,51 @@ public final class PhysicsConfig {
         CACHE.clear();
     }
 
+    static void setRotateSpeed(double speed) {
+        ROTATE_SPEED.set(speed);
+    }
+
+    static void save() {
+        SPEC.save();
+    }
+
+    /** The three lists, as the config screen edits them. */
+    enum ListSetting {
+        BLOCK_IN("barelyphysics.config.block_offset", BLOCK_OFFSET, BuiltInRegistries.BLOCK),
+        BLOCK_ON("barelyphysics.config.block_below_offset", BLOCK_BELOW_OFFSET, BuiltInRegistries.BLOCK),
+        VANILLA("barelyphysics.config.vanilla_rendered", VANILLA_RENDERED, BuiltInRegistries.ITEM);
+
+        final String translationKey;
+        private final ForgeConfigSpec.ConfigValue<List<? extends String>> value;
+        private final Registry<?> registry;
+
+        ListSetting(String translationKey, ForgeConfigSpec.ConfigValue<List<? extends String>> value, Registry<?> registry) {
+            this.translationKey = translationKey;
+            this.value = value;
+            this.registry = registry;
+        }
+
+        List<? extends String> entries() {
+            return value.get();
+        }
+
+        boolean exists(ResourceLocation id) {
+            return registry.containsKey(id);
+        }
+
+        void set(List<String> entries) {
+            value.set(entries);
+            save();
+            reload();
+        }
+    }
+
     static boolean needsOffset(BlockState state, BlockState below) {
         return matches(BLOCK_OFFSET, state.getBlockHolder(), Registries.BLOCK)
                 || matches(BLOCK_BELOW_OFFSET, below.getBlockHolder(), Registries.BLOCK);
     }
 
-    public static boolean vanillaRendered(ItemStack stack) {
+    static boolean vanillaRendered(ItemStack stack) {
         return matches(VANILLA_RENDERED, stack.getItemHolder(), Registries.ITEM);
     }
 

@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.config.ModConfig;
@@ -36,12 +37,14 @@ public final class PhysicsClient {
         context.registerConfig(ModConfig.Type.CLIENT, PhysicsConfig.SPEC);
         context.getModEventBus().addListener((ModConfigEvent.Loading event) -> PhysicsConfig.reload());
         context.getModEventBus().addListener((ModConfigEvent.Reloading event) -> PhysicsConfig.reload());
+        context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
         MinecraftForge.EVENT_BUS.addListener((TickEvent.RenderTickEvent.Post event) -> lastFrameTime = System.nanoTime());
     }
 
     /** Draws the item lying or tumbling. Returns false to leave it to vanilla. */
     public static boolean render(ItemEntity entity, PoseStack pose, MultiBufferSource buffer, int light, ItemRenderer itemRenderer, RandomSource random) {
-        if (entity.getAge() == 0 || ((ItemEntityExtender) entity).barelyphysics$vanillaRendered()) {
+        if (entity.getAge() == 0 || PhysicsConfig.vanillaRendered(entity.getItem())) {
             return false;
         }
 
