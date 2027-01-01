@@ -9,7 +9,7 @@ Spend: none
 
 ## First iteration
 - [~] Feature code (w:5)
-- [ ] Unit tests and headless self test pass locally (w:2)
+- [x] Unit tests and headless self test pass locally (w:2)
 - [ ] Casey has played it and approved it (w:1)
 
 ## Branding and listing
