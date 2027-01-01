@@ -189,4 +189,4 @@ art.resize((256, 256), Image.LANCZOS).save(data, "PNG", optimize=True)
                               + base64.b64encode(data.getvalue()).decode() + '"/></svg>\n', encoding="utf-8")
 jar = ROOT / "common" / "src" / "main" / "resources"
 jar.mkdir(parents=True, exist_ok=True)
-art.resize((256, 256), Image.LANCZOS).save(jar / "icon.png", optimize=True)
+art.resize((128, 128), Image.LANCZOS).save(jar / "icon.png", optimize=True)

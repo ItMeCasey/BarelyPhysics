@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-31
+Updated: 2027-01-01
 Summary: Dropped items lie flat and tumble as they fall. An unofficial Forge port of ItemPhysic Lite.
 Spend: none
 
