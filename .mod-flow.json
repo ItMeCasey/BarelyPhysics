@@ -1,0 +1,10 @@
+{
+  "stage": "created",
+  "id": "barelyphysics",
+  "name": "Barely Physics",
+  "repo": "ItMeCasey/BarelyPhysics",
+  "private": false,
+  "approved": "yes, go ahead",
+  "module": "forge-1.21.1",
+  "core": false
+}
