@@ -1,5 +1,5 @@
 {
-  "stage": "played",
+  "stage": "branded",
   "id": "barelyphysics",
   "name": "Barely Physics",
   "repo": "ItMeCasey/BarelyPhysics",
@@ -12,5 +12,6 @@
     "date": "2026-12-31",
     "quote": "it works great!"
   },
-  "smoked_commit": "f3d76393702235eb272c6d0602e8ac49b1e72b4a"
+  "smoked_commit": "f3d76393702235eb272c6d0602e8ac49b1e72b4a",
+  "no_diorama": "no models; the effect only shows in game, so the gallery is in-game captures"
 }
