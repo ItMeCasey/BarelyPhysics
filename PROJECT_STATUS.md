@@ -15,7 +15,7 @@ Spend: none
 
 ## Forge 26.x
 - [x] Port to 26.1.2, 26.2, 26.3 and 26.4 compiles and builds jars (w:4)
-- [ ] Headless self test passes on each 26.x version, and 26.4.1 (w:2)
+- [~] Headless self test passes on each 26.x version, and 26.4.1 (w:2)
 - [~] Checked in game on each 26.x version (w:3)
 
 ## Branding and listing
@@ -28,4 +28,6 @@ Spend: none
 - [x] Shared CI installed and green (w:1)
 - [x] Recipe viewer and in-world info integrations: not applicable, no content added (w:1)
 - [x] ModJS and KubeJS: not applicable, nothing to expose (w:1)
-- [ ] First beta on CurseForge (w:1)
+- [x] First release 2027.1.1 built and uploaded to CurseForge (w:1)
+- [ ] First release approved and live on CurseForge (w:1)
+- [ ] Discord category and release cards (w:1)
