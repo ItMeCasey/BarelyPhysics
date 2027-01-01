@@ -8,9 +8,9 @@ Spend: none
 - [x] Repository, pinned scaffold and Command Center entry (w:1)
 
 ## First iteration
-- [~] Feature code (w:5)
+- [x] Feature code (w:5)
 - [x] Unit tests and headless self test pass locally (w:2)
-- [ ] Casey has played it and approved it (w:1)
+- [x] Casey has played it and approved it (w:1)
 
 ## Branding and listing
 - [ ] Icon picked, banners, description and listing (w:2)
