@@ -13,6 +13,11 @@ Spend: none
 - [x] Unit tests and headless self test pass locally (w:2)
 - [x] Casey has played it and approved it (w:1)
 
+## Forge 26.x
+- [x] Port to 26.1.2, 26.2, 26.3 and 26.4 compiles and builds jars (w:4)
+- [ ] Headless self test passes on each 26.x version, and 26.4.1 (w:2)
+- [ ] Checked in game on each 26.x version (w:3)
+
 ## Branding and listing
 - [x] Icon picked, banners, description and listing (w:2)
 - [x] CurseForge project created and id recorded (w:1)
