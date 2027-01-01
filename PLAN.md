@@ -4,7 +4,7 @@ Dropped items lie flat and tumble as they fall. An unofficial Forge port of Item
 
 - Mod id: `barelyphysics`
 - First target: Forge 1.21.1, standalone (no Barely Core; Casey's exception).
-- License: MIT
+- License: LGPL-3.0
 
 ## What it does
 Unofficial Forge 1.21.1 port of CreativeMD's ItemPhysic Lite: dropped items lie flat and tumble as they fall, instead of floating and spinning.
@@ -38,6 +38,6 @@ No new art besides the mod icon.
 
 ## Compatibility (required for the first release)
 
-- [ ] BEI, JEI, REI, EMI, or "adds no items, blocks, fluids or recipes"
-- [ ] SMWTI or Jade, or "adds no blocks or entities"
-- [ ] ModJS global, then the KubeJS bridge and datapack JSON
+- [x] BEI, JEI, REI, EMI: the mod "adds no items, blocks, fluids or recipes"
+- [x] SMWTI or Jade: the mod "adds no blocks or entities"
+- [ ] ModJS global and KubeJS: decide with Casey (the mod has no recipes, events or content to expose)

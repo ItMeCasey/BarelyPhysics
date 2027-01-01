@@ -39,6 +39,7 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
             property 'eventbus.api.strictRuntimeChecks', 'true'
+            args '--mixin.config', "${mod_id}.mixins.json"
             mods {
                 "${mod_id}" {
                     source sourceSets.main
@@ -88,3 +89,9 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+// Forge reads the mixin config from the jar manifest. The LGPL license text ships inside the jar.
+tasks.named('jar') {
+    manifest { attributes 'MixinConfigs': "${mod_id}.mixins.json" }
+    from('..') { include 'LICENSE', 'COPYING' }
+}
