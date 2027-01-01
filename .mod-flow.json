@@ -1,10 +1,11 @@
 {
-  "stage": "created",
+  "stage": "tested",
   "id": "barelyphysics",
   "name": "Barely Physics",
   "repo": "ItMeCasey/BarelyPhysics",
   "private": false,
   "approved": "yes, go ahead",
   "module": "forge-1.21.1",
-  "core": false
+  "core": false,
+  "tested_commit": "25141157b6b7753e821e604f506eaa8e3deeec2b"
 }
