@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-31
+Updated: 2027-01-01
 Summary: Dropped items lie flat and tumble as they fall. An unofficial Forge port of ItemPhysic Lite.
 Spend: none
 
@@ -12,6 +12,11 @@ Spend: none
 - [x] In-game config screen with item picker and reset (w:2)
 - [x] Unit tests and headless self test pass locally (w:2)
 - [x] Casey has played it and approved it (w:1)
+
+## Forge 26.x
+- [x] Port to 26.1.2, 26.2, 26.3 and 26.4 compiles and builds jars (w:4)
+- [ ] Headless self test passes on each 26.x version, and 26.4.1 (w:2)
+- [ ] Checked in game on each 26.x version (w:3)
 
 ## Branding and listing
 - [x] Icon picked, banners, description and listing (w:2)

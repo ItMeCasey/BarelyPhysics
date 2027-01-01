@@ -1,0 +1,13 @@
+{
+  "barelyphysics.config.title": "Barely Physics",
+  "barelyphysics.config.rotate_speed": "Rotate Speed: %s",
+  "barelyphysics.config.block_offset": "Blocks Items Lie In",
+  "barelyphysics.config.block_below_offset": "Blocks Items Lie On",
+  "barelyphysics.config.vanilla_rendered": "Vanilla Look Items",
+  "barelyphysics.config.entry": "ID or #tag",
+  "barelyphysics.config.add": "Add",
+  "barelyphysics.config.pick": "Pick",
+  "barelyphysics.config.search": "Search",
+  "barelyphysics.config.reset": "Reset to Defaults",
+  "barelyphysics.config.remove": "Remove"
+}
