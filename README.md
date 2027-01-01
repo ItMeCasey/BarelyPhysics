@@ -2,6 +2,8 @@
 
 ![Barely Physics](branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/CpJMjEQmMT)
+
 [Wiki](https://itmecasey.com/wiki/barelyphysics/)
 
 Dropped items lie flat and tumble as they fall. An unofficial Forge port of ItemPhysic Lite.

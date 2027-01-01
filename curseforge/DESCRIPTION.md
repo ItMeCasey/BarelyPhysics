@@ -1,6 +1,6 @@
 ![Barely Physics](https://raw.githubusercontent.com/ItMeCasey/BarelyPhysics/main/branding/banners/banner.png)
 
-[![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/barelyphysics/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/BarelyPhysics)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/CpJMjEQmMT) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/barelyphysics/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/BarelyPhysics)
 
 &nbsp;
 

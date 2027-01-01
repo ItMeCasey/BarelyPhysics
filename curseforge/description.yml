@@ -1,6 +1,7 @@
 folder: BarelyPhysics
 name: Barely Physics
 wiki: https://itmecasey.com/wiki/barelyphysics/
+discord: https://discord.gg/CpJMjEQmMT
 summary: Dropped items lie flat and tumble as they fall.
 intro: Instead of floating and spinning, dropped items land flat on the ground and tumble through the air on the way down. Based on
   [ItemPhysic Lite](https://github.com/CreativeMD/ItemPhysicLite) by CreativeMD. This is an unofficial port, not made or supported
