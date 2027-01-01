@@ -48,4 +48,4 @@ No new art besides the mod icon.
 
 - [x] BEI, JEI, REI, EMI: the mod "adds no items, blocks, fluids or recipes"
 - [x] SMWTI or Jade: the mod "adds no blocks or entities"
-- [ ] ModJS global and KubeJS: decide with Casey (the mod has no recipes, events or content to expose)
+- [x] ModJS global and KubeJS: skipped, agreed with Casey (the mod has no recipes, events or content to expose)
