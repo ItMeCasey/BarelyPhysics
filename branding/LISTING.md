@@ -2,7 +2,7 @@
 
 | Field | CurseForge |
 |---|---|
-| Project ID | not created yet |
+| Project ID | 1926139 (slug barely-physics) |
 | Name | Barely Physics |
 | Slug / URL | `barely-physics` |
 | Icon / logo | `icon/icon_512.png` |
