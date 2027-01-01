@@ -22,7 +22,7 @@ Forge 1.21.1 port of the original's 1.20 branch code, CreativeCore dependency re
 Forge 26.1.2, 26.2, 26.3 and 26.4 (with 26.4.1), asked for on 2027-01-01. Same behavior and settings as 1.21.1, on the render-state pipeline.
 
 Where 26.x cannot be identical to 1.21.1:
-- Vanilla no longer marks a model as 3D, so an item counts as 3D when its model is deeper than one pixel (vanilla's own test). The trident and spyglass on the ground now count as flat.
+- Vanilla no longer marks a model as 3D, so an item counts as 3D when its model is deeper than one pixel (vanilla's own test). The trident and spyglass on the ground now count as flat. Shallow blocks such as buttons and fence gates may too (not checked in game).
 - The tumble is timed from the frame length.
 - Item data is not loaded until a world is, so a picker opened from the main menu builds its icons from item models and names from items.
 

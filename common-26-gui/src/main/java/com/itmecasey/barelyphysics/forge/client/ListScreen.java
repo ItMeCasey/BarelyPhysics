@@ -89,9 +89,7 @@ final class ListScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        int key = event.key();
-        // 257 and 335 are the two Enter keys.
-        if ((key == 257 || key == 335) && input.isFocused() && add.active) {
+        if (event.isConfirmation() && input.isFocused() && add.active) {
             add();
             return true;
         }
