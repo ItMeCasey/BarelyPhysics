@@ -4,6 +4,7 @@ import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -27,7 +28,17 @@ final class ConfigScreen extends Screen {
             Component label = Component.translatable(setting.translationKey);
             addRenderableWidget(Button.builder(label, button -> minecraft.setScreen(new ListScreen(this, setting, label))).bounds(x, y, 200, 20).build());
         }
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose()).bounds(x, y + 40, 200, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("barelyphysics.config.reset"), button -> confirmReset()).bounds(x, y + 40, 200, 20).build());
+        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose()).bounds(x, y + 64, 200, 20).build());
+    }
+
+    private void confirmReset() {
+        minecraft.setScreen(new ConfirmScreen(yes -> {
+            if (yes) {
+                PhysicsConfig.resetToDefaults();
+            }
+            minecraft.setScreen(this);
+        }, Component.translatable("barelyphysics.config.reset"), CommonComponents.EMPTY));
     }
 
     @Override

@@ -32,9 +32,11 @@ final class ListScreen extends Screen {
         int x = width / 2 - 150;
         String typed = input == null ? "" : input.getValue();
         list = addRenderableWidget(new Entries(minecraft, width, height - 104, 40));
-        input = addRenderableWidget(new EditBox(font, x, height - 56, 246, 20, Component.translatable("barelyphysics.config.entry")));
+        input = addRenderableWidget(new EditBox(font, x, height - 56, 192, 20, Component.translatable("barelyphysics.config.entry")));
         input.setMaxLength(256);
-        add = addRenderableWidget(Button.builder(Component.translatable("barelyphysics.config.add"), button -> add()).bounds(x + 250, height - 56, 50, 20).build());
+        add = addRenderableWidget(Button.builder(Component.translatable("barelyphysics.config.add"), button -> add()).bounds(x + 196, height - 56, 50, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("barelyphysics.config.pick"),
+                button -> minecraft.setScreen(new PickerScreen(this, setting, title))).bounds(x + 250, height - 56, 50, 20).build());
         remove = addRenderableWidget(Button.builder(Component.translatable("barelyphysics.config.remove"), button -> remove())
                 .bounds(x, height - 30, 148, 20).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose()).bounds(x + 152, height - 30, 148, 20).build());

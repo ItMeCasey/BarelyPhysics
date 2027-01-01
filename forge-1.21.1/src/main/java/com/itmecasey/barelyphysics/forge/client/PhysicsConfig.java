@@ -14,7 +14,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeConfigSpec;
 
@@ -75,6 +78,19 @@ public final class PhysicsConfig {
         SPEC.save();
     }
 
+    static void resetToDefaults() {
+        ROTATE_SPEED.set(ROTATE_SPEED.getDefault());
+        for (ListSetting setting : ListSetting.values()) {
+            setting.value.set(setting.value.getDefault());
+        }
+        save();
+        reload();
+    }
+
+    /** Something the picker can offer for a list. */
+    record Choice(String id, ItemStack icon) {
+    }
+
     /** The three lists, as the config screen edits them. */
     enum ListSetting {
         BLOCK_IN("barelyphysics.config.block_offset", BLOCK_OFFSET, BuiltInRegistries.BLOCK),
@@ -89,6 +105,19 @@ public final class PhysicsConfig {
             this.translationKey = translationKey;
             this.value = value;
             this.registry = registry;
+        }
+
+        /** Every item, or every block that has an item to show it with. Other blocks can still be typed in. */
+        List<Choice> choices() {
+            List<Choice> choices = new ArrayList<>();
+            for (Object value : registry) {
+                Item item = value instanceof Block block ? block.asItem() : (Item) value;
+                if (item != Items.AIR) {
+                    ResourceLocation id = value instanceof Block block ? BuiltInRegistries.BLOCK.getKey(block) : BuiltInRegistries.ITEM.getKey(item);
+                    choices.add(new Choice(id.toString(), new ItemStack(item)));
+                }
+            }
+            return choices;
         }
 
         List<? extends String> entries() {

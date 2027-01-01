@@ -36,7 +36,12 @@ public final class ScreenShots {
                     Component.translatable(PhysicsConfig.ListSetting.BLOCK_IN.translationKey)));
         } else if (ticks == 65) {
             grab(minecraft, "list.png");
-        } else if (ticks == 80) {
+        } else if (ticks == 70) {
+            minecraft.setScreen(new PickerScreen(new ConfigScreen(null), PhysicsConfig.ListSetting.BLOCK_IN,
+                    Component.translatable(PhysicsConfig.ListSetting.BLOCK_IN.translationKey)));
+        } else if (ticks == 90) {
+            grab(minecraft, "picker.png");
+        } else if (ticks == 100) {
             minecraft.stop();
         }
     }

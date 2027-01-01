@@ -6,5 +6,8 @@
   "barelyphysics.config.vanilla_rendered": "Vanilla Look Items",
   "barelyphysics.config.entry": "ID or #tag",
   "barelyphysics.config.add": "Add",
+  "barelyphysics.config.pick": "Pick",
+  "barelyphysics.config.search": "Search",
+  "barelyphysics.config.reset": "Reset to Defaults",
   "barelyphysics.config.remove": "Remove"
 }
