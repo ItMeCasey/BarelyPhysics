@@ -12,5 +12,6 @@
     "date": "2026-12-31",
     "quote": "it works great!"
   },
-  "no_diorama": "no models; the effect only shows in game, so the gallery is in-game captures"
+  "no_diorama": "no models; the effect only shows in game, so the gallery is in-game captures",
+  "smoked_commit": "e90be7d20deda02fd3e3bf22ccfbc4d4d69dbb90"
 }
