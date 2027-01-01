@@ -1,5 +1,9 @@
 # Barely Physics
 
+![Barely Physics](branding/banners/banner.png)
+
+[Wiki](https://itmecasey.com/wiki/barelyphysics/)
+
 Dropped items lie flat and tumble as they fall. An unofficial Forge port of ItemPhysic Lite.
 
 - Mod id: `barelyphysics`

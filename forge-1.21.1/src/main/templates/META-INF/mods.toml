@@ -10,6 +10,7 @@ authors = "${mod_authors}"
 displayTest = "IGNORE_ALL_VERSION"
 credits = "Based on ItemPhysic Lite by CreativeMD"
 displayURL = "https://itmecasey.com/wiki/barelyphysics/"
+logoFile = "icon.png"
 description = '''${mod_description}'''
 
 [[dependencies.${mod_id}]]

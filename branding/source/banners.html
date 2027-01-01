@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- The Barely Physics banners. Each asset is picked by the URL hash; render_banners.py screenshots them. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0f0e1a; overflow: hidden; }
+  body { font-family: "Bahnschrift", "Segoe UI", sans-serif; color: #f4f2ff; }
+  .stage { position: relative; overflow: hidden; display: flex; align-items: center; gap: 22px; padding: 0 28px;
+    background: radial-gradient(ellipse at 14% 50%, rgba(46,196,214,.24), transparent 55%), linear-gradient(160deg, #1a1830, #0f0e1a); }
+  .stage::before { content: ""; position: absolute; inset: 0; background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  .stage > * { position: relative; }
+  canvas { image-rendering: pixelated; display: block; }
+  .tag { font-size: 24px; color: #a9a4c8; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const FONT = {
+  A:[".###.","#...#","#...#","#####","#...#","#...#","#...#"],
+  B:["####.","#...#","#...#","####.","#...#","#...#","####."],
+  C:[".###.","#...#","#....","#....","#....","#...#",".###."],
+  D:["####.","#...#","#...#","#...#","#...#","#...#","####."],
+  E:["#####","#....","#....","####.","#....","#....","#####"],
+  F:["#####","#....","#....","####.","#....","#....","#...."],
+  G:[".###.","#...#","#....","#.###","#...#","#...#",".###."],
+  H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],
+  I:["###",".#.",".#.",".#.",".#.",".#.","###"],
+  J:["..###","...#.","...#.","...#.","#..#.","#..#.",".##.."],
+  K:["#...#","#..#.","#.#..","##...","#.#..","#..#.","#...#"],
+  L:["#....","#....","#....","#....","#....","#....","#####"],
+  M:["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],
+  N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],
+  O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],
+  P:["####.","#...#","#...#","####.","#....","#....","#...."],
+  Q:[".###.","#...#","#...#","#...#","#.#.#","#..#.",".##.#"],
+  R:["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],
+  S:[".####","#....","#....",".###.","....#","....#","####."],
+  T:["#####","..#..","..#..","..#..","..#..","..#..","..#.."],
+  U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],
+  V:["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."],
+  W:["#...#","#...#","#...#","#.#.#","#.#.#","##.##","#...#"],
+  X:["#...#","#...#",".#.#.","..#..",".#.#.","#...#","#...#"],
+  Y:["#...#","#...#",".#.#.","..#..","..#..","..#..","..#.."],
+  Z:["#####","....#","...#.","..#..",".#...","#....","#####"],
+  "?":[".###.","#...#","....#","..##.","..#..",".....","..#.."],
+  "!":["#","#","#","#","#",".","#"],
+  ".":[".",".",".",".",".",".","#"],
+  "-":["....","....","....","####","....","....","...."],
+  " ":["...","...","...","...","...","...","..."],
+};
+const BEVEL = ["#b4f6ff","#b4f6ff","#7fe4f0","#2ec4d6","#2ec4d6","#24a4b8","#1b7f95"];
+const WHITE = ["#ffffff","#ffffff","#f1efff","#e4e1f7","#e4e1f7","#cfcbe6","#b3aed0"];
+
+function pixelText(str, s, colors = BEVEL) {
+  const cols = [];
+  for (const ch of str.toUpperCase()) { const g = FONT[ch] || FONT["?"]; cols.push(g, null); }
+  const w = cols.reduce((n, g) => n + (g ? g[0].length : 1), 0);
+  const c = document.createElement("canvas");
+  c.width = (w + 1) * s; c.height = 8 * s;
+  const x2 = c.getContext("2d");
+  for (const pass of ["shadow", "face"]) {
+    let x = 0;
+    for (const g of cols) {
+      if (!g) { x += 1; continue; }
+      g.forEach((row, y) => [...row].forEach((p, i) => {
+        if (p !== "#") return;
+        if (pass === "shadow") { x2.fillStyle = "rgba(0,0,0,.55)"; x2.fillRect((x + i) * s + s * .6, y * s + s * .6, s, s); }
+        else { x2.fillStyle = colors[y]; x2.fillRect((x + i) * s, y * s, s, s); }
+      }));
+      x += g[0].length;
+    }
+  }
+  return c;
+}
+
+
+const ICON = "../icon/icon_512.png";
+function stage(w, h, ...kids) {
+  const e = document.createElement("div");
+  e.className = "stage"; e.style.width = w + "px"; e.style.height = h + "px";
+  e.append(...kids); return e;
+}
+function icon(px) { const i = document.createElement("img"); i.src = ICON; i.width = i.height = px; return i; }
+// Canvases are drawn at twice the size and shown at half, so they stay sharp at device scale 2.
+function title(text, s, colors) { const c = pixelText(text, s, colors); c.style.width = c.width / 2 + "px"; c.style.height = c.height / 2 + "px"; return c; }
+function header(text) { return stage(800, 46, icon(30), title(text, 6)); }
+const HEADERS = { h_features: "Features", h_settings: "Settings", h_compat: "Compatibility", h_faq: "FAQ" };
+const name = location.hash.slice(1) || "banner";
+let node;
+if (name === "banner") {
+  const words = document.createElement("div");
+  const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = "Dropped items lie flat and tumble as they fall.";
+  words.append(title("Barely Physics", 12), tag);
+  node = stage(800, 150, icon(118), words);
+} else node = header(HEADERS[name]);
+document.getElementById("root").append(node);
+</script>
+</body>
+</html>

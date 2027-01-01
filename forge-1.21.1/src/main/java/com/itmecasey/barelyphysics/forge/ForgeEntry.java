@@ -16,7 +16,7 @@ public final class ForgeEntry {
         }
         if (System.getenv("MOD_SHOT") != null && FMLEnvironment.dist == Dist.CLIENT) {
             try {
-                Class.forName("com.itmecasey.barelyphysics.forge.client.ScreenShots").getMethod("install").invoke(null);
+                Class.forName("com.itmecasey.barelyphysics.forge.client." + (System.getenv("MOD_SHOT").equals("gallery") ? "GalleryShots" : "ScreenShots")).getMethod("install").invoke(null);
             } catch (ReflectiveOperationException e) {
                 throw new IllegalStateException("MOD_SHOT is set but the screenshot tour is not in this build (run with -PdevTools)", e);
             }

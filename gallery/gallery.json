@@ -1,0 +1,17 @@
+{
+  "mediaPage": null,
+  "files": [
+    {
+      "file": "lying.png",
+      "title": "Items land flat",
+      "description": "Dropped items rest on the ground where they fall.",
+      "uploaded": null
+    },
+    {
+      "file": "tumbling.png",
+      "title": "Items tumble",
+      "description": "They turn as they fall.",
+      "uploaded": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+folder: BarelyPhysics
+name: Barely Physics
+wiki: https://itmecasey.com/wiki/barelyphysics/
+summary: Dropped items lie flat and tumble as they fall.
+intro: Instead of floating and spinning, dropped items land flat on the ground and tumble through the air on the way down. Based on
+  [ItemPhysic Lite](https://github.com/CreativeMD/ItemPhysicLite) by CreativeMD. This is an unofficial port, not made or supported
+  by CreativeMD.
+sections:
+- header: features
+  title: Features
+  text: '- Items lie flat where they land.
+
+    - Items and blocks tumble while falling, and slow down in water and cobwebs.
+
+    - Big stacks show as a small pile.
+
+    - Purely visual: pickup and item behavior stay as they were.'
+- header: settings
+  title: Settings
+  text: '- **Rotate speed** for the tumble.
+
+    - **Blocks items lie in or on**, so they stay visible on snow, soul sand, mud and any block you add.
+
+    - **Vanilla look items**, which keep floating and spinning.
+
+    - An in-game config screen with a searchable item picker and a reset button.'
+- header: compat
+  title: Compatibility
+  text: '- Only your client needs it: it works on any server.
+
+    - No other mods required.'
+faq:
+- - Does the server need it?
+  - No.
+- - Can I use it in my modpack?
+  - Yes.
+- - Is this the official ItemPhysic Lite?
+  - No. It is an unofficial port, so please report problems here and not to CreativeMD.
+series: Barely
+related:
+- BarelySorts
+- BarelyStorage
+- BarelyCrafting
