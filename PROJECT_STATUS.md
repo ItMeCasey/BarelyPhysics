@@ -25,7 +25,7 @@ Spend: none
 - [x] Wiki live (w:1)
 
 ## Testing and release
-- [~] Shared CI installed and green (w:1)
+- [x] Shared CI installed and green (w:1)
 - [x] Recipe viewer and in-world info integrations: not applicable, no content added (w:1)
 - [ ] ModJS global and KubeJS support (w:3)
 - [ ] First beta on CurseForge (w:1)
