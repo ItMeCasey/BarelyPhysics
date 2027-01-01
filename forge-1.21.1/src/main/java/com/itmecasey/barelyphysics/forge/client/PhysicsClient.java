@@ -22,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 public final class PhysicsClient {
@@ -33,6 +34,8 @@ public final class PhysicsClient {
 
     public static void init(FMLJavaModLoadingContext context) {
         context.registerConfig(ModConfig.Type.CLIENT, PhysicsConfig.SPEC);
+        context.getModEventBus().addListener((ModConfigEvent.Loading event) -> PhysicsConfig.reload());
+        context.getModEventBus().addListener((ModConfigEvent.Reloading event) -> PhysicsConfig.reload());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.RenderTickEvent.Post event) -> lastFrameTime = System.nanoTime());
     }
 

@@ -1,8 +1,14 @@
 // Adapted from ItemPhysic Lite by CreativeMD (LGPL-3.0); modified for Barely Physics in December 2026.
 package com.itmecasey.barelyphysics.forge.client;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -41,25 +47,49 @@ public final class PhysicsConfig {
         return ROTATE_SPEED.get().floatValue();
     }
 
+    // Parsed once per config load, because these are checked for every dropped item on every frame.
+    private static final Map<ForgeConfigSpec.ConfigValue<List<? extends String>>, Entries<?>> CACHE = new ConcurrentHashMap<>();
+
+    private record Entries<T>(Set<ResourceLocation> ids, List<TagKey<T>> tags) {
+        boolean matches(Holder<T> holder) {
+            for (TagKey<T> tag : tags) {
+                if (holder.is(tag)) {
+                    return true;
+                }
+            }
+            return holder.unwrapKey().map(key -> ids.contains(key.location())).orElse(false);
+        }
+    }
+
+    static void reload() {
+        CACHE.clear();
+    }
+
     static boolean needsOffset(BlockState state, BlockState below) {
-        return matches(BLOCK_OFFSET.get(), state.getBlockHolder(), Registries.BLOCK)
-                || matches(BLOCK_BELOW_OFFSET.get(), below.getBlockHolder(), Registries.BLOCK);
+        return matches(BLOCK_OFFSET, state.getBlockHolder(), Registries.BLOCK)
+                || matches(BLOCK_BELOW_OFFSET, below.getBlockHolder(), Registries.BLOCK);
     }
 
     public static boolean vanillaRendered(ItemStack stack) {
-        return matches(VANILLA_RENDERED.get(), stack.getItemHolder(), Registries.ITEM);
+        return matches(VANILLA_RENDERED, stack.getItemHolder(), Registries.ITEM);
     }
 
-    private static <T> boolean matches(List<? extends String> entries, Holder<T> holder, ResourceKey<? extends net.minecraft.core.Registry<T>> registry) {
+    @SuppressWarnings("unchecked")
+    private static <T> boolean matches(ForgeConfigSpec.ConfigValue<List<? extends String>> value, Holder<T> holder,
+            ResourceKey<? extends Registry<T>> registry) {
+        return ((Entries<T>) CACHE.computeIfAbsent(value, v -> parse(v.get(), registry))).matches(holder);
+    }
+
+    private static <T> Entries<T> parse(List<? extends String> entries, ResourceKey<? extends Registry<T>> registry) {
+        Set<ResourceLocation> ids = new HashSet<>();
+        List<TagKey<T>> tags = new ArrayList<>();
         for (String entry : entries) {
             if (entry.startsWith("#")) {
-                if (holder.is(TagKey.create(registry, ResourceLocation.parse(entry.substring(1))))) {
-                    return true;
-                }
-            } else if (holder.is(ResourceLocation.parse(entry))) {
-                return true;
+                tags.add(TagKey.create(registry, ResourceLocation.parse(entry.substring(1))));
+            } else {
+                ids.add(ResourceLocation.parse(entry));
             }
         }
-        return false;
+        return new Entries<>(ids, tags);
     }
 }
